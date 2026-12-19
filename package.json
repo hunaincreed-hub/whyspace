@@ -2,6 +2,7 @@
   "name": "whyspace",
   "version": "1.0.0",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
@@ -11,6 +12,7 @@
   "dependencies": {
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "katex": "^0.19.0",
     "openai": "^4.79.4"
   }
 }

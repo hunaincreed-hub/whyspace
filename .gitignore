@@ -1,5 +1,32 @@
 node_modules/
 .env
+.env.*
+!.env.example
 __pycache__/
 *.py[cod]
 .venv/
+data/
+
+# --- Release protection (Phase 2) -------------------------------------------
+# Local backups / phase snapshots: may contain .env copies and user databases.
+.backup/
+*.backup/
+# SQLite databases and their WAL/SHM sidecars, wherever they appear.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+# Logs and runtime artifacts.
+*.log
+npm-debug.log*
+# OS-generated files.
+.DS_Store
+Thumbs.db
+desktop.ini
+# Editor / IDE local state.
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

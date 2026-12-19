@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" aria-hidden="true">
+  <defs>
+    <linearGradient id="iasky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1a3d"/>
+      <stop offset="0.5" stop-color="#274a7d"/>
+      <stop offset="0.78" stop-color="#c98a5e"/>
+      <stop offset="1" stop-color="#f4c98a"/>
+    </linearGradient>
+    <linearGradient id="ialake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38557c"/>
+      <stop offset="1" stop-color="#0b1526"/>
+    </linearGradient>
+    <radialGradient id="iaglow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffe7bd" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#ffe7bd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#iasky)"/>
+  <ellipse cx="300" cy="196" rx="170" ry="70" fill="url(#iaglow)"/>
+  <g fill="#ffffff">
+    <circle cx="60" cy="40" r="1.2" opacity=".8"/><circle cx="150" cy="26" r="1" opacity=".7"/>
+    <circle cx="240" cy="52" r="1.3" opacity=".8"/><circle cx="410" cy="34" r="1.1" opacity=".75"/>
+    <circle cx="452" cy="80" r="1" opacity=".6"/><circle cx="110" cy="76" r="0.9" opacity=".6"/>
+  </g>
+  <!-- back range -->
+  <path d="M0 158 70 118 130 150 210 96 286 152 350 116 420 154 480 130 480 210 0 210Z" fill="#2c3f63"/>
+  <!-- golden peaks -->
+  <path d="M0 186 90 128 150 172 236 104 318 176 386 138 480 180 480 232 0 232Z" fill="#1d2c49"/>
+  <path d="M236 104 216 128 230 124 242 138 254 122 268 134 284 138Z" fill="#ffdfae" opacity="0.92"/>
+  <path d="M90 128 76 148 88 144 98 156 110 146Z" fill="#ffd9a8" opacity="0.8"/>
+  <path d="M386 138 374 156 386 152 396 162 408 154Z" fill="#ffd0a0" opacity="0.75"/>
+  <!-- forest shore -->
+  <path d="M0 214 60 204 120 216 190 202 260 218 330 204 400 218 480 208 480 240 0 240Z" fill="#101a2e"/>
+  <!-- mirror lake -->
+  <rect x="0" y="238" width="480" height="62" fill="url(#ialake)"/>
+  <path d="M236 240h46l-12 8h-24Z" fill="#ffdfae" opacity="0.45"/>
+  <path d="M60 254h90M300 260h110M40 272h70M330 280h100M140 288h80" stroke="#7f9ac4" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+</svg>

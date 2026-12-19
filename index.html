@@ -8,38 +8,441 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="node_modules/katex/dist/katex.min.css" />
     <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="assets/css/studio.css" />
   </head>
   <body>
     <div class="atmosphere" aria-hidden="true"><span class="orb orb-one"></span><span class="orb orb-two"></span><span class="orb orb-three"></span></div>
     <div class="app-shell">
       <aside class="sidebar glass-panel" aria-label="Conversation navigation">
         <div class="sidebar-header">
-          <a class="brand-row" href="#home" aria-label="WHYspace home"><span class="brand-mark">wy</span><span class="brand-text">WHYspace</span></a>
-          <button class="glass-icon-button mobile-close" type="button" data-sidebar-close aria-label="Close sidebar" title="Close sidebar"><span aria-hidden="true">×</span></button>
-          <button class="glass-icon-button add-button" type="button" data-new-chat aria-label="Start a new conversation"><span aria-hidden="true">+</span></button>
+          <a class="brand-row" href="#chat" aria-label="WHYspace home"><img class="brand-logo" src="assets/images/whyspace-logo.png" alt="" /><span class="brand-text">WHYspace</span></a>
+          <div class="header-actions"><button class="glass-icon-button sidebar-search-toggle" type="button" data-sidebar-search aria-label="Search conversations" title="Search conversations"><span data-icon-slot aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span></button><button class="glass-icon-button mobile-close" type="button" data-sidebar-close aria-label="Collapse sidebar" title="Collapse sidebar"><img class="brand-logo rail-logo" src="assets/images/whyspace-logo.png" alt="" aria-hidden="true" /><span data-icon-slot aria-hidden="true"><svg class="icon"><use href="#i-panel-left-close"></use></svg></span></button></div>
+          <button class="glass-icon-button add-button" type="button" data-new-chat aria-label="Start a new conversation" title="New conversation"><span aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span></button>
         </div>
-        <button class="new-conversation glass-button" type="button" data-new-chat><span class="button-symbol" aria-hidden="true">+</span> New conversation</button>
-        <label class="sidebar-search" for="conversation-search"><span aria-hidden="true">⌕</span><input id="conversation-search" type="search" placeholder="Search conversations" autocomplete="off" /></label>
+        <button class="new-conversation glass-button" type="button" data-new-chat aria-label="New chat" title="New chat"><span class="button-symbol" aria-hidden="true"><svg class="icon"><use href="#i-plus"></use></svg></span><span class="new-conversation-label">New chat</span></button>
+        <div class="sidebar-scroll">
         <nav class="sidebar-navigation" aria-label="Main navigation">
-          <button type="button" class="nav-chip active" data-view="home" aria-current="page">Home</button>
-          <button type="button" class="nav-chip" data-view="chat">Chat</button>
-          <button type="button" class="nav-chip" data-view="studio">Studio</button>
+          <button type="button" class="nav-chip" data-view="studio" aria-label="Creator Studio" title="Creator Studio"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg><span>Studio</span></button>
         </nav>
-        <div class="sidebar-section workspace-section"><div class="section-caption"><span>Your space</span><button type="button" class="text-button" aria-label="Create a folder">+</button></div><button type="button" class="workspace-item"><span class="workspace-dot" aria-hidden="true"></span><span>Curious ideas</span><span class="item-count">0</span></button></div>
         <div class="sidebar-section history-section"><div class="section-caption"><span>Recent thoughts</span><button type="button" class="text-button delete-all-history" data-delete-all-conversations aria-label="Delete all conversations">Delete all</button></div><div class="history-list" id="history-list"></div></div>
-        <div class="sidebar-footer"><button type="button" class="settings-row glass-button" data-open-settings><span class="settings-icon" aria-hidden="true">⚙</span><span>Settings</span></button><button type="button" class="profile-mini" data-open-settings aria-label="Open account settings"><span class="mini-avatar">HK</span><span class="profile-copy"><strong>Hunain Khan</strong><small>hunain.creed1@gmail.com</small></span><span class="profile-more" aria-hidden="true">···</span></button></div>
+        </div>
+        <div class="sidebar-footer"><button type="button" class="settings-row glass-button" data-open-settings aria-label="Settings" title="Settings"><svg class="icon settings-icon" aria-hidden="true"><use href="#i-settings"></use></svg><span>Settings</span></button><button type="button" class="profile-mini" data-open-auth aria-label="Open account access" title="Account"><span class="mini-avatar" data-profile-initial>G</span><span class="profile-copy"><strong data-profile-name>Guest</strong><small data-profile-email>Private guest session</small></span><span class="profile-more" aria-hidden="true"><svg class="icon"><use href="#i-ellipsis"></use></svg></span></button></div>
       </aside>
       <main class="main-panel" aria-label="WHYspace">
         <header class="topbar">
-          <button class="glass-icon-button menu-toggle" type="button" data-sidebar-open aria-label="Open sidebar" title="Open sidebar"><span aria-hidden="true">☰</span></button>
-          <a class="brand-inline" href="#home" aria-label="WHYspace home"><span class="brand-mark small">wy</span><span class="brand-text">WHYspace</span></a>
-          <div class="page-context" id="page-context">Home</div>
-          <div class="top-actions"><button type="button" class="glass-icon-button theme-toggle" data-theme-toggle aria-label="Switch to dark mode"><span aria-hidden="true">◐</span></button><button type="button" class="user-badge" data-open-settings aria-label="Open account settings">HK</button></div>
+          <button class="glass-icon-button menu-toggle" type="button" data-sidebar-open aria-label="Open sidebar" title="Open sidebar"><span data-icon-slot aria-hidden="true"><svg class="icon"><use href="#i-menu"></use></svg></span></button>
+          <a class="brand-inline" href="#chat" aria-label="WHYspace home"><span class="brand-text">WHYspace</span></a>
+          <div class="page-context" id="page-context">Conversation</div>
+          <div class="view-switch" id="view-switch" role="group" aria-label="Switch workspace">
+            <button type="button" class="view-switch-option" data-view-switch="whyspace" aria-pressed="true">WHYspace</button>
+            <button type="button" class="view-switch-option" data-view-switch="orbit" aria-pressed="false">Orbit</button>
+          </div>
+          <div class="top-actions"><button type="button" class="glass-icon-button theme-toggle" data-theme-toggle aria-label="Switch to dark mode"><span aria-hidden="true"><svg class="icon"><use href="#i-contrast"></use></svg></span></button><button type="button" class="user-badge" data-open-auth aria-label="Open account access"><span data-profile-initial>G</span></button></div>
         </header>
-        <section class="app-view home-view active" data-view-panel="home" aria-labelledby="home-heading"><div class="chat-stage"><div class="presence-pill"><span class="presence-dot" aria-hidden="true"></span> Curiosity lives here</div><div class="welcome-intro"><p class="eyebrow">A quiet place for bright thoughts</p><h1 id="home-heading">Where does your curiosity want to go?</h1><p>Think out loud, find the shape of an idea, or make a first draft feel like yours.</p></div><div class="conversation-shell"><div class="messages" aria-live="polite" aria-label="Conversation"><div class="message-row assistant initial"><div class="assistant-identity"><span class="assistant-spark" aria-hidden="true">✦</span><span>WHYspace</span></div><div class="message-bubble welcome">I’m here for the unfinished thought, the useful question, and the idea worth following.</div></div></div><div id="status" class="status" data-state="idle" role="status">Ready when you are.</div><form id="generator-form" class="composer glass-panel" autocomplete="off"><label class="sr-only" for="prompt">Message for WHYspace</label><textarea id="prompt" name="prompt" rows="1" maxlength="600" placeholder="Ask WHYspace anything…" required></textarea><button id="search-web-toggle" class="search-web-toggle" type="button" aria-pressed="false" aria-label="Search the web for this message"><span aria-hidden="true">⌕</span> Search the web</button><button type="submit" class="send-button" aria-label="Send message"><span aria-hidden="true">↑</span></button></form><div class="composer-footer"><div class="quick-actions" aria-label="Suggested prompts"><button type="button" data-prompt="Help me turn this rough idea into a polished paragraph.">Refine an idea</button><button type="button" data-prompt="Give me a clear, calm summary of the most important points in this topic.">Summarize</button><button type="button" data-prompt="Draft a thoughtful message for my friend or client.">Draft a message</button></div></div></div></div></section>
-        <section class="app-view chat-view" data-view-panel="chat" aria-labelledby="chat-heading" hidden><div class="section-page"><div class="page-heading"><p class="eyebrow">Conversation</p><h1 id="chat-heading">Your thinking space</h1><p>Continue the conversation below, without losing the thread.</p></div><button type="button" class="glass-button primary-action" data-focus-composer><span aria-hidden="true">✦</span> Start with a thought</button></div></section>
-        <section class="app-view studio-view" data-view-panel="studio" aria-labelledby="studio-heading" hidden><div class="section-page studio-page"><div class="page-heading"><p class="eyebrow">Studio</p><h1 id="studio-heading">Make room for what’s next.</h1><p>Use this space to collect an idea before it becomes a project.</p></div><div class="studio-grid"><article class="studio-card glass-panel"><span class="card-icon" aria-hidden="true">✦</span><h2>Begin with a spark</h2><p>Ask a question, sketch a direction, or return to a thought that needs more time.</p><button type="button" class="text-button" data-focus-composer>Open chat <span aria-hidden="true">→</span></button></article><article class="studio-card glass-panel muted-card"><span class="card-icon" aria-hidden="true">◒</span><h2>Ideas in progress</h2><p>There are no saved studio pieces yet. The best place to start is a small question.</p></article></div></div></section>
+        <section class="app-view home-view active" data-view-panel="home" aria-labelledby="home-heading">
+          <div class="chat-stage">
+            <div class="welcome-intro">
+              <h1 id="home-heading">What are you curious about?</h1>
+            </div>
+            <div class="conversation-shell">
+              <div class="messages" aria-live="polite" aria-label="Conversation">
+                <div class="message-row assistant initial">
+                  <div class="assistant-identity"><img class="brand-logo assistant-logo" src="assets/images/whyspace-logo.png" alt="" /><span>WHYspace</span></div>
+                  <div class="message-bubble welcome">What’s on your mind?</div>
+                </div>
+              </div>
+              <div id="status" class="status" data-state="idle" role="status">Ready when you are.</div>
+              <form id="generator-form" class="composer glass-panel" autocomplete="off">
+                <label class="sr-only" for="prompt">Message for WHYspace</label>
+                <textarea id="prompt" name="prompt" rows="1" maxlength="600" placeholder="Ask WHYspace anything…" required></textarea>
+                <button id="search-web-toggle" type="button" class="search-web-toggle" aria-pressed="false" aria-label="Enable web search" title="Search the web for this message"><span aria-hidden="true"><svg class="icon"><use href="#i-globe"></use></svg></span></button>
+                <!-- In-chat model selector: input → tools → model → send. The chip
+                     only SWITCHES/INSPECTS/TESTS — provider credentials stay in
+                     Settings → AI (deep-linked from the menu footer). -->
+                <div class="model-selector" data-model-select-root>
+                  <button type="button" class="model-chip" data-model-chip aria-haspopup="listbox" aria-expanded="false" aria-controls="model-listbox" title="Choose the model for this conversation">
+                    <span class="model-chip-brand" data-model-chip-brand aria-hidden="true"></span>
+                    <span class="model-chip-dot" data-model-chip-tone aria-hidden="true"></span>
+                    <span class="model-chip-label" data-model-chip-label>Select model</span>
+                    <span class="model-chip-caret" aria-hidden="true"><svg class="icon"><use href="#i-chevron-down"></use></svg></span>
+                  </button>
+                  <!-- Popover shell only: the listbox role lives on the inner
+                       scroll element the module renders (it owns the options);
+                       the footer/detail/test content sits outside that listbox. -->
+                  <div class="model-menu" id="model-selector-menu" data-model-menu hidden></div>
+                </div>
+                <button type="submit" class="send-button" aria-label="Send message"><span data-send-icon aria-hidden="true"><svg class="icon"><use href="#i-arrow-up"></use></svg></span></button>
+              </form>
+            </div>
+          </div>
+        </section>
+        <section class="app-view cs-view" data-view-panel="studio" aria-labelledby="cs-heading" hidden>
+          <div class="cs-space" aria-hidden="true">
+            <div class="cs-stars"></div>
+            <span class="cs-twinkle cs-twinkle-a"></span>
+            <span class="cs-twinkle cs-twinkle-b"></span>
+            <span class="cs-twinkle cs-twinkle-c"></span>
+            <svg class="cs-orbits" viewBox="0 0 1672 520" preserveAspectRatio="xMidYMid slice" fill="none">
+              <defs>
+                <linearGradient id="cs-orbit-g" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#8fb6ff" stop-opacity="0"/>
+                  <stop offset="0.35" stop-color="#a9c8ff" stop-opacity="0.72"/>
+                  <stop offset="0.72" stop-color="#b9a8ff" stop-opacity="0.58"/>
+                  <stop offset="1" stop-color="#b9a8ff" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="836" cy="336" rx="1020" ry="360" transform="rotate(-8 836 336)" stroke="url(#cs-orbit-g)" stroke-width="1.4"/>
+              <ellipse cx="836" cy="366" rx="1185" ry="475" transform="rotate(-13 836 366)" stroke="url(#cs-orbit-g)" stroke-width="1.1" opacity="0.62"/>
+              <g fill="#a9c8ff" opacity="0.4">
+                <circle cx="345" cy="142" r="7"/><circle cx="1522" cy="232" r="6.5"/><circle cx="1466" cy="152" r="5"/><circle cx="118" cy="244" r="4.5"/>
+              </g>
+              <g fill="#ffffff">
+                <circle cx="345" cy="142" r="2.6"/><circle cx="1522" cy="232" r="2.4"/><circle cx="1466" cy="152" r="1.8"/><circle cx="118" cy="244" r="1.6"/>
+              </g>
+            </svg>
+            <img class="cs-planet" src="assets/images/studio/planet-horizon.svg" alt="" width="1600" height="760" />
+            <div class="cs-bottom-arc"></div>
+          </div>
+
+          <div class="cs-scroll">
+            <div class="cs-page">
+              <div class="cs-hero">
+                <p class="eyebrow cs-hero-eyebrow">Create. Explore. Imagine.</p>
+                <h1 id="cs-heading">Your <span class="cs-grad">Creative</span> Universe</h1>
+                <p class="cs-sub">Turn your ideas into stunning images, videos and documents.</p>
+              </div>
+
+              <!-- Local page toolbar: the mode switch lives with the composer it
+                   controls. The global topbar and sidebar own all section-level
+                   navigation (WHYspace branding, avatar, settings, Home/Chat). -->
+              <div class="cs-toolbar">
+                <div class="cs-segmented" role="group" aria-label="Creation mode">
+                  <button type="button" class="cs-seg active" data-mode="image" aria-label="Image" aria-pressed="true" tabindex="0">
+                    <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg><span>Image</span>
+                  </button>
+                  <button type="button" class="cs-seg" data-mode="video" aria-label="Video" aria-pressed="false" tabindex="-1">
+                    <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>Video</span>
+                  </button>
+                  <button type="button" class="cs-seg" data-mode="document" aria-label="Document" aria-pressed="false" tabindex="-1">
+                    <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><span>Document</span>
+                  </button>
+                </div>
+              </div>
+
+              <form class="cs-composer" id="studio-form" autocomplete="off">
+                <span class="cs-composer-spark" aria-hidden="true">
+                  <svg viewBox="0 0 32 32"><path d="M16 3c1.5 6.9 6.1 11.5 13 13-6.9 1.5-11.5 6.1-13 13-1.5-6.9-6.1-11.5-13-13 6.9-1.5 11.5-6.1 13-13Z" fill="currentColor"/></svg>
+                </span>
+                <div class="cs-composer-main">
+                  <label class="sr-only" for="studio-prompt">Creation prompt</label>
+                  <textarea id="studio-prompt" name="studio-prompt" rows="1" maxlength="4000" placeholder="What would you like to create?" required></textarea>
+                </div>
+                <div class="cs-composer-actions">
+                  <div class="cs-adv">
+                    <button type="button" class="cs-adv-btn" id="cs-advanced" aria-expanded="false" aria-controls="cs-adv-panel">
+                      <svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"></use></svg>
+                      <span>Advanced</span>
+                      <svg class="icon cs-adv-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                    </button>
+                    <div class="cs-adv-panel" id="cs-adv-panel" hidden role="group" aria-label="Advanced settings">
+                      <label class="studio-field" data-setting-kind="image">
+                        <span>Model</span>
+                        <select id="studio-image-model" class="model-select" aria-label="Image model">
+                          <option value="gpt-image-1-mini">gpt-image-1-mini</option>
+                        </select>
+                      </label>
+                      <label class="studio-field" data-setting-kind="image">
+                        <span>Size</span>
+                        <select id="studio-image-size" class="model-select" aria-label="Image size">
+                          <option value="1024x1024">1024 × 1024</option>
+                          <option value="1024x1536">1024 × 1536 · portrait</option>
+                          <option value="1536x1024">1536 × 1024 · landscape</option>
+                        </select>
+                      </label>
+                      <label class="studio-field" data-setting-kind="document presentation">
+                        <span>Format</span>
+                        <select id="cs-format" class="model-select" aria-label="Document format">
+                          <option value="document">Document · PDF</option>
+                          <option value="presentation">Presentation · PPTX</option>
+                        </select>
+                      </label>
+                      <p class="cs-adv-note" data-setting-kind="document presentation">Documents and presentations run locally — no API key and no extra settings.</p>
+                      <p class="cs-adv-note" data-setting-kind="video">No settings yet — video generation needs a configured provider.</p>
+                    </div>
+                  </div>
+                  <button type="submit" class="cs-generate" id="studio-generate">
+                    <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>
+                    <span class="cs-gen-label">Generate</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  </button>
+                </div>
+              </form>
+
+              <div class="cs-composer-status">
+                <p class="studio-provider-line" id="studio-provider-line" aria-live="polite"></p>
+                <p class="studio-config-note" id="studio-config-note" hidden></p>
+                <p class="cs-job-status" id="studio-job-status" aria-live="polite" hidden></p>
+              </div>
+
+              <div class="cs-cards">
+                <button type="button" class="cs-card" data-card-kind="image">
+                  <span class="cs-card-thumb"><img src="assets/images/studio/card-image.svg" alt="" width="350" height="248" loading="lazy" /></span>
+                  <span class="cs-card-badge" aria-hidden="true"><svg class="icon"><use href="#i-image"></use></svg></span>
+                  <span class="cs-card-copy">
+                    <strong>Create Images</strong>
+                    <span>Turn ideas into stunning visuals</span>
+                  </span>
+                  <span class="cs-card-arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                </button>
+                <button type="button" class="cs-card" data-card-kind="video">
+                  <span class="cs-card-thumb"><img src="assets/images/studio/card-video.svg" alt="" width="350" height="248" loading="lazy" /></span>
+                  <span class="cs-card-badge" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span>
+                  <span class="cs-card-copy">
+                    <strong>Create Videos</strong>
+                    <span>Bring your ideas to life</span>
+                  </span>
+                  <span class="cs-card-arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                </button>
+                <button type="button" class="cs-card" data-card-kind="document">
+                  <span class="cs-card-thumb"><img src="assets/images/studio/card-document.svg" alt="" width="350" height="248" loading="lazy" /></span>
+                  <span class="cs-card-badge" aria-hidden="true"><svg class="icon"><use href="#i-file"></use></svg></span>
+                  <span class="cs-card-copy">
+                    <strong>Create Documents</strong>
+                    <span>Generate reports, notes &amp; more</span>
+                  </span>
+                  <span class="cs-card-arrow" aria-hidden="true"><svg class="icon"><use href="#i-chevron-right"></use></svg></span>
+                </button>
+              </div>
+
+              <section class="cs-inspiration" aria-labelledby="cs-insp-heading">
+                <div class="cs-section-head">
+                  <p class="eyebrow">Inspiration</p>
+                  <h2 id="cs-insp-heading">See what’s possible</h2>
+                </div>
+                <div class="cs-insp-row">
+                  <button type="button" class="cs-insp" data-insp-kind="image" data-insp-prompt="A breathtaking mountain landscape at sunset, mirror-still alpine lake, golden peaks">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-alpine.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Alpine Solitude</strong><span>A breathtaking mountain landscape at sunset…</span></span>
+                  </button>
+                  <button type="button" class="cs-insp" data-insp-kind="image" data-insp-prompt="A futuristic city skyline at dusk, glass towers glowing violet against a deep blue sky">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-skyline.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Neon Metropolis</strong><span>A futuristic city skyline at dusk…</span></span>
+                  </button>
+                  <button type="button" class="cs-insp" data-insp-kind="image" data-insp-prompt="A curious kitten in soft morning light, lush green bokeh, shallow depth of field">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-wildlife.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Gentle Wildlife</strong><span>A curious kitten in soft morning light…</span></span>
+                  </button>
+                  <button type="button" class="cs-insp" data-insp-kind="image" data-insp-prompt="A neon-lit futuristic street at night, rain-slick pavement, cinematic cyberpunk mood">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-neon.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Neon Nights</strong><span>A neon-lit futuristic street at night…</span></span>
+                  </button>
+                  <button type="button" class="cs-insp" data-insp-kind="document" data-insp-prompt="Annual Research Report&#10;&#10;# Executive Summary&#10;- Lead with the headline result&#10;&#10;# Key Findings&#10;- Support it with two evidence bullets">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-report.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Report Cover</strong><span>A structured professional report…</span></span>
+                  </button>
+                  <button type="button" class="cs-insp" data-insp-kind="video" data-insp-prompt="A cinematic scene of a lone traveller on a cliff at sunset, slow dolly shot, warm rim light">
+                    <span class="cs-insp-thumb"><img src="assets/images/studio/insp-cinema.svg" alt="" width="480" height="300" loading="lazy" /></span>
+                    <span class="cs-insp-copy"><strong>Cinematic Scene</strong><span>A cinematic sunset scene, slow dolly shot…</span></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="cs-creations" aria-labelledby="cs-creations-heading">
+                <div class="cs-section-head cs-creations-head">
+                  <h2 id="cs-creations-heading">
+                    <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                    Your Creations
+                  </h2>
+                  <button type="button" class="cs-viewall" id="cs-viewall-btn">
+                    <span>View All</span>
+                    <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                  </button>
+                </div>
+                <div class="cs-gallery" id="studio-gallery">
+                  <p class="cs-empty">No creations yet.</p>
+                </div>
+              </section>
+
+              <footer class="cs-footer">
+                <span class="cs-footer-line" aria-hidden="true"></span>
+                <p class="cs-footer-text"><span class="cs-inf" aria-hidden="true">∞</span>Limitless Creativity. Powered by WHYspace.</p>
+                <span class="cs-footer-line" aria-hidden="true"></span>
+              </footer>
+            </div>
+          </div>
+
+          <div class="cs-overlay" id="cs-lightbox" role="dialog" aria-modal="true" aria-labelledby="cs-lightbox-title" hidden>
+            <div class="cs-overlay-backdrop" data-close-lightbox></div>
+            <div class="cs-overlay-panel">
+              <div class="cs-overlay-head">
+                <h3 id="cs-lightbox-title">Preview</h3>
+                <button type="button" class="cs-icon-btn" data-close-lightbox aria-label="Close preview" title="Close">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
+              </div>
+              <div class="cs-overlay-body" id="cs-lightbox-body"></div>
+            </div>
+          </div>
+
+          <div class="cs-overlay" id="cs-viewall" role="dialog" aria-modal="true" aria-labelledby="cs-viewall-title" hidden>
+            <div class="cs-overlay-backdrop" data-close-viewall></div>
+            <div class="cs-overlay-panel cs-overlay-wide">
+              <div class="cs-overlay-head">
+                <h3 id="cs-viewall-title">All Creations</h3>
+                <button type="button" class="cs-icon-btn" data-close-viewall aria-label="Close history" title="Close">
+                  <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+                </button>
+              </div>
+              <div class="cs-filters" role="group" aria-label="Filter creations by type">
+                <button type="button" class="cs-chip active" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="cs-chip" data-filter="image" aria-pressed="false">Image</button>
+                <button type="button" class="cs-chip" data-filter="video" aria-pressed="false">Video</button>
+                <button type="button" class="cs-chip" data-filter="document" aria-pressed="false">Document</button>
+                <button type="button" class="cs-chip" data-filter="presentation" aria-pressed="false">Presentation</button>
+              </div>
+              <div class="cs-overlay-body" id="cs-viewall-list"></div>
+            </div>
+          </div>
+        </section>
+        <section class="app-view orbit-view" data-view-panel="orbit" aria-labelledby="orbit-compose-title" hidden>
+          <div class="section-page orbit-page">
+            <div class="orbit-head">
+              <!-- Hero: centred mark, wordmark and tagline above the capsule. -->
+              <section class="orbit-hero" aria-labelledby="orbit-hero-title">
+                <span class="orbit-hero-mark" aria-hidden="true">
+                  <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="7" fill="currentColor"/><ellipse cx="24" cy="24" rx="20" ry="9" transform="rotate(-32 24 24)" stroke="currentColor" stroke-width="3"/><circle cx="39.5" cy="13.5" r="3.5" fill="currentColor"/></svg>
+                </span>
+                <h1 id="orbit-hero-title">Orbit</h1>
+                <p class="orbit-hero-tagline">Research deeper. Get accurate answers.</p>
+              </section>
+
+              <section class="tracker-card glass-panel" id="orbit-compose" aria-labelledby="orbit-compose-title">
+                <h2 id="orbit-compose-title" class="sr-only">New research task</h2>
+                <form id="orbit-form" class="tracker-form" novalidate>
+                  <div class="field">
+                    <label class="sr-only" for="orbit-goal">Research goal</label>
+                    <div class="orbit-input-bar">
+                      <textarea id="orbit-goal" rows="2" maxlength="1000" placeholder="Ask Orbit anything…"></textarea>
+                      <button type="submit" class="glass-button tracker-submit orbit-send" id="orbit-propose" aria-label="Propose plan" title="Propose plan"><span class="chip-icon" aria-hidden="true"><svg class="icon"><use href="#i-arrow-up"></use></svg></span><span class="orbit-send-text">Propose plan</span></button>
+                    </div>
+                  </div>
+                  <p class="tracker-error" id="orbit-form-error" role="alert" hidden></p>
+                </form>
+              </section>
+            </div><!-- /.orbit-head -->
+
+            <div class="orbit-main">
+
+            <!-- Researching card: rendered ONLY while a task is queued or
+                 running (orbitView.js toggles [hidden]); the active step
+                 mirrors the task's own event-derived stage. -->
+            <section class="glass-panel orbit-researching" id="orbit-researching" aria-labelledby="orbit-researching-title" hidden>
+              <div class="orbit-researching-head">
+                <span class="orbit-spinner" aria-hidden="true"></span>
+                <div>
+                  <h2 id="orbit-researching-title">Researching your question…</h2>
+                  <p class="orbit-subtle">Orbit breaks your topic into steps and works through them, one at a time.</p>
+                </div>
+              </div>
+              <div class="orbit-researching-body">
+                <ol class="orbit-research-steps" id="orbit-research-steps">
+                  <li data-step="0" class="is-active"><span class="orbit-step-dot" aria-hidden="true"></span>Understanding your question</li>
+                  <li data-step="1"><span class="orbit-step-dot" aria-hidden="true"></span>Searching the web</li>
+                  <li data-step="2"><span class="orbit-step-dot" aria-hidden="true"></span>Analyzing sources</li>
+                  <li data-step="3"><span class="orbit-step-dot" aria-hidden="true"></span>Preparing your answer</li>
+                </ol>
+                <div class="orbit-research-skeleton" aria-hidden="true">
+                  <div class="orbit-skeleton-doc">
+                    <span class="orbit-skeleton-tile"><svg class="icon"><use href="#i-file"></use></svg></span>
+                    <span class="orbit-skeleton-lines">
+                      <span class="orbit-skeleton-bar" style="width: 86%"></span>
+                      <span class="orbit-skeleton-bar" style="width: 68%"></span>
+                      <span class="orbit-skeleton-bar" style="width: 76%"></span>
+                    </span>
+                  </div>
+                  <span class="orbit-skeleton-bar" style="width: 94%"></span>
+                  <span class="orbit-skeleton-bar" style="width: 72%"></span>
+                </div>
+              </div>
+            </section>
+
+            <section class="tracker-card glass-panel" id="orbit-plan-card" aria-labelledby="orbit-plan-title" hidden>
+              <h2 id="orbit-plan-title">Proposed plan</h2>
+              <p class="orbit-subtle" id="orbit-plan-note"></p>
+              <ol class="orbit-plan-steps" id="orbit-plan-steps"></ol>
+              <div class="orbit-plan-actions">
+                <button type="button" class="glass-button tracker-submit" id="orbit-start"><span class="chip-icon" aria-hidden="true"><svg class="icon"><use href="#i-play"></use></svg></span><span>Start research</span></button>
+                <button type="button" class="range-chip" id="orbit-discard"><span class="chip-icon" aria-hidden="true"><svg class="icon"><use href="#i-x"></use></svg></span><span>Discard plan</span></button>
+              </div>
+            </section>
+
+            <section class="tracker-card glass-panel" id="orbit-answer-card" aria-labelledby="orbit-answer-title" hidden>
+              <div class="orbit-answer-head">
+                <h2 id="orbit-answer-title">Orbit's answer</h2>
+                <span class="orbit-chip orbit-chip-direct">Answered directly</span>
+              </div>
+              <p class="orbit-subtle" id="orbit-answer-reason"></p>
+              <div class="orbit-answer-body" id="orbit-answer-body"></div>
+              <p class="orbit-answer-hint">No research was run for this message. Ask for a report, a comparison with sources, or the latest developments to start a research task.</p>
+            </section>
+
+            <section class="tracker-card glass-panel" aria-labelledby="orbit-tasks-title">
+              <h2 id="orbit-tasks-title">Research tasks</h2>
+              <div id="orbit-tasks" class="orbit-tasks" aria-live="polite"></div>
+            </section>
+
+            </div><!-- /.orbit-main -->
+
+            <!-- Contextual rail (Phase 7): the overview of whichever task is
+                 open. Hidden until there is something to show, so the main
+                 research area keeps the whole width on an empty screen. -->
+            <aside class="orbit-rail" id="orbit-rail" aria-labelledby="orbit-overview-title" hidden>
+              <h2 id="orbit-overview-title" class="sr-only">Task overview</h2>
+              <div id="orbit-overview" class="orbit-overview" aria-live="polite"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="app-view search-view" data-view-panel="search" aria-labelledby="search-heading" hidden>
+          <div class="section-page search-page">
+            <div class="page-heading">
+              <p class="eyebrow">History</p>
+              <h1 id="search-heading">Search past conversations</h1>
+              <p>Find any earlier conversation by its title or by something you wrote in it.</p>
+            </div>
+            <label class="view-search" for="past-conversation-search"><span aria-hidden="true"><svg class="icon"><use href="#i-search"></use></svg></span><input id="past-conversation-search" type="search" placeholder="Search past conversations" autocomplete="off" /></label>
+            <div id="search-results" class="search-results" aria-live="polite"></div>
+          </div>
+        </section>
+        <section class="app-view settings-view" data-view-panel="settings" aria-labelledby="settings-title" hidden>
+          <div class="section-page settings-page">
+            <div class="settings-heading">
+              <div class="page-heading">
+                <p class="eyebrow">Preferences</p>
+                <h1 id="settings-title">Make WHYspace yours</h1>
+              </div>
+              <button type="button" class="glass-icon-button" data-close-settings aria-label="Close settings"><span aria-hidden="true"><svg class="icon"><use href="#i-x"></use></svg></span></button>
+            </div>
+            <div class="settings-layout">
+              <nav class="settings-cats" aria-label="Settings categories">
+                <button type="button" class="settings-cat active" data-settings-tab="appearance" aria-current="true">Appearance</button>
+                <button type="button" class="settings-cat" data-settings-tab="conversation">Conversation</button>
+                <button type="button" class="settings-cat" data-settings-tab="ai">AI</button>
+                <button type="button" class="settings-cat" data-settings-tab="memory">Memory</button>
+                <button type="button" class="settings-cat" data-settings-tab="account">Account</button>
+              </nav>
+              <div class="settings-panes">
+                <div class="settings-pane" data-settings-pane="appearance"><section class="settings-group"><div><h3>Appearance</h3><p>Choose the atmosphere that feels best for your focus.</p></div><div class="setting-control"><span>Color mode</span><button type="button" class="theme-choice" data-theme-toggle><span class="mode-light">Light</span><span class="mode-dark">Dark</span><span class="theme-choice-knob" aria-hidden="true"></span></button></div></section></div>
+                <div class="settings-pane" data-settings-pane="conversation" hidden><section class="settings-group"><div><h3>Conversation</h3><p>Keep the composer spacious and calm while you think.</p></div><div class="setting-control"><span>Enter sends message</span><span class="static-switch" aria-label="Enter sends message, enabled"><span></span></span></div></section></div>
+                <div class="settings-pane" data-settings-pane="ai" hidden><section class="settings-group provider-settings"><div><h3>AI provider</h3><p data-provider-description>Local AI runs on this computer and does not send your conversations to the cloud.</p></div><div class="setting-control provider-control"><div class="provider-choice" role="group" aria-label="AI provider"><button type="button" class="provider-option active" data-provider-option="ollama" aria-pressed="true">Local AI</button><button type="button" class="provider-option" data-provider-option="gemini" aria-pressed="false">Gemini</button><button type="button" class="provider-option" data-provider-option="groq" aria-pressed="false">Groq</button></div><p class="provider-status" data-provider-status data-state="checking" aria-live="polite">Checking connection…</p></div></section><section class="settings-group model-settings" data-model-settings><div><h3>AI model</h3><p data-model-caption>Models for the selected provider.</p></div><div class="setting-control model-control"><label class="sr-only" for="ai-model-select">AI model for the selected provider</label><select id="ai-model-select" class="model-select" data-model-select disabled aria-describedby="ai-model-note"><option value="">Loading models…</option></select><button type="button" class="range-chip model-refresh" data-model-refresh aria-label="Refresh the model list" title="Refresh the model list"><span class="chip-icon" aria-hidden="true"><svg class="icon"><use href="#i-rotate-ccw"></use></svg></span><span>Refresh</span></button></div><p class="model-note" id="ai-model-note" data-model-note aria-live="polite"></p></section></div>
+                <div class="settings-pane" data-settings-pane="memory" hidden><section class="memory-settings" data-memory-settings><div class="memory-settings-head"><h3>Your memory</h3><p data-memory-caption>WHYspace remembers durable facts from your chats automatically and keeps them out of the conversation itself. Review the summary, edit any section, or remove anything you do not want kept.</p></div><div class="memory-consent"><div class="memory-consent-copy"><span class="memory-consent-name" id="memory-share-name">Share saved memories with cloud AI providers</span><p class="memory-share-note" data-memory-share-note>On &mdash; relevant memories may be sent to the cloud provider you select. Local AI always uses your memories.</p></div><label class="memory-switch"><input type="checkbox" data-memory-share aria-labelledby="memory-share-name" /><span class="memory-switch-track" aria-hidden="true"><span class="memory-switch-thumb"></span></span><span class="memory-switch-state" data-memory-share-state>ON</span></label></div><div class="memory-summary" data-memory-summary><div class="memory-summary-head"><h4>Memory Summary</h4><span class="memory-updated" data-memory-updated hidden></span></div><div class="memory-summary-toolbar"><button type="button" class="glass-button" data-memory-summary-refresh>Refresh summary</button><button type="button" class="glass-button memory-clear-all" data-memory-clear-all>Clear all memories</button></div><div class="memory-summary-error" data-memory-summary-error hidden role="alert"><p data-memory-summary-error-text></p><button type="button" class="range-chip" data-memory-summary-retry>Retry</button></div><div class="memory-summary-loading" data-memory-summary-loading hidden aria-hidden="true"><span class="memory-summary-skeleton-line"></span><span class="memory-summary-skeleton-line"></span><span class="memory-summary-skeleton-line short"></span></div><p class="memory-summary-empty" data-memory-summary-empty hidden>No summary yet. It appears here automatically once you have saved facts in chat.</p><div class="memory-summary-sections" data-memory-summary-sections hidden></div></div><div class="memory-list-head"><h4>Saved facts</h4><span class="memory-count" data-memory-count>0 saved</span></div><ul class="memory-list" data-memory-list></ul><p class="memory-empty" data-memory-empty hidden>No saved facts yet. Tell WHYspace something worth remembering in chat &mdash; for example &ldquo;My name is Hunain&rdquo; &mdash; and it will be kept here automatically.</p></section></div>
+                <div class="settings-pane" data-settings-pane="account" hidden><section class="settings-group"><div><h3>Account</h3><p data-account-summary>Guest session</p></div><button type="button" class="glass-button" data-open-auth>Account access</button></section></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
     <div class="sidebar-scrim" data-sidebar-close aria-hidden="true"></div>
@@ -53,7 +456,19 @@
         </div>
       </div>
     </div>
-    <dialog class="settings-dialog glass-panel" id="settings-dialog" aria-labelledby="settings-title"><div class="dialog-header"><div><p class="eyebrow">Preferences</p><h2 id="settings-title">Make WHYspace yours</h2></div><button type="button" class="glass-icon-button" data-close-settings aria-label="Close settings"><span aria-hidden="true">×</span></button></div><div class="settings-stack"><section class="settings-group"><div><h3>Appearance</h3><p>Choose the atmosphere that feels best for your focus.</p></div><div class="setting-control"><span>Color mode</span><button type="button" class="theme-choice" data-theme-toggle><span class="mode-light">Light</span><span class="mode-dark">Dark</span><span class="theme-choice-knob" aria-hidden="true"></span></button></div></section><section class="settings-group"><div><h3>Conversation</h3><p>Keep the composer spacious and calm while you think.</p></div><div class="setting-control"><span>Enter sends message</span><span class="static-switch" aria-label="Enter sends message, enabled"><span></span></span></div></section><section class="settings-group"><div><h3>Account</h3><p>Hunain Khan<br /><span>hunain.creed1@gmail.com</span></p></div><button type="button" class="glass-button" data-close-settings>Done</button></section></div></dialog>
+    <!-- Shared notification system: ONE error dialog and ONE toast region for
+         the whole app (assets/js/ui/notifications.js). Used for significant,
+         action-blocking failures only — validation, progress, and ordinary
+         conversation feedback stay in their own components. -->
+    <dialog id="notify-dialog" class="notify-dialog glass-panel" aria-labelledby="notify-title" aria-describedby="notify-message">
+      <span class="notify-icon" data-notify-icon aria-hidden="true"><svg class="icon"><use href="#i-triangle-alert"></use></svg></span>
+      <h2 id="notify-title" class="notify-title"></h2>
+      <p id="notify-message" class="notify-message"></p>
+      <div class="notify-actions" data-notify-actions></div>
+    </dialog>
+    <div id="toast-region" class="toast-region" role="status" aria-live="polite"></div>
+    <dialog class="auth-dialog glass-panel" id="auth-dialog" aria-labelledby="auth-title"><div class="dialog-header"><div><p class="eyebrow">Account</p><h2 id="auth-title">Save your private space</h2></div><button type="button" class="glass-icon-button" data-close-auth aria-label="Close account access"><span aria-hidden="true"><svg class="icon"><use href="#i-x"></use></svg></span></button></div><form id="auth-form" class="auth-stack"><p id="auth-copy">Sign in to access your saved conversations across sessions, or create a new account.</p><label class="field" id="auth-name-field">Name<input id="auth-name" name="name" autocomplete="name" maxlength="80" /></label><label class="field">Email<input id="auth-email" name="email" type="email" autocomplete="email" required /></label><label class="field">Password<input id="auth-password" name="password" type="password" autocomplete="current-password" minlength="8" required /></label><p class="tracker-error" id="auth-error" role="alert" hidden></p><div class="auth-actions"><button type="submit" class="glass-button tracker-submit" id="auth-submit">Sign in</button><button type="button" class="range-chip" id="auth-mode-toggle">Create an account</button><button type="button" class="range-chip" id="auth-logout" hidden>Sign out</button></div></form></dialog>
+    <script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
     <script type="module" src="assets/js/app.js"></script>
   </body>
 </html>

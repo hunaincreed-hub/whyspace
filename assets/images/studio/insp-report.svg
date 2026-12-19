@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" aria-hidden="true">
+  <defs>
+    <linearGradient id="irbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#101528"/>
+      <stop offset="0.5" stop-color="#1a1f3d"/>
+      <stop offset="1" stop-color="#12142a"/>
+    </linearGradient>
+    <linearGradient id="irbeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#6d8bff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#6d8bff" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#6d8bff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="irpage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbfaff"/>
+      <stop offset="1" stop-color="#e4e1f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#irbg)"/>
+  <circle cx="416" cy="60" r="70" fill="#6d8bff" opacity="0.12"/>
+  <!-- report cover -->
+  <g transform="rotate(-3 240 152)">
+    <rect x="140" y="34" width="200" height="234" rx="8" fill="url(#irpage)"/>
+    <rect x="140" y="34" width="200" height="46" rx="8" fill="#2b3163"/>
+    <rect x="158" y="52" width="86" height="10" rx="4" fill="#ffffff" opacity="0.92"/>
+    <rect x="158" y="96" width="120" height="7" rx="3.5" fill="#5a608c"/>
+    <rect x="158" y="110" width="164" height="5" rx="2.5" fill="#9aa0c0"/>
+    <rect x="158" y="121" width="150" height="5" rx="2.5" fill="#9aa0c0"/>
+    <!-- chart block -->
+    <rect x="158" y="140" width="164" height="84" rx="6" fill="#eef0fa"/>
+    <g fill="#4a54c8">
+      <rect x="172" y="192" width="16" height="24" rx="3"/>
+      <rect x="196" y="178" width="16" height="38" rx="3"/>
+      <rect x="220" y="166" width="16" height="50" rx="3" fill="#6d8bff"/>
+      <rect x="244" y="184" width="16" height="32" rx="3"/>
+      <rect x="268" y="158" width="16" height="58" rx="3" fill="#8b6cff"/>
+      <rect x="292" y="172" width="16" height="44" rx="3" fill="#6d8bff"/>
+    </g>
+    <path d="M172 176 204 162 228 152 252 166 276 146 306 138" stroke="#8b6cff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="158" y="236" width="96" height="6" rx="3" fill="#9aa0c0"/>
+    <rect x="158" y="248" width="70" height="6" rx="3" fill="#c3c7de"/>
+  </g>
+  <!-- light sweep -->
+  <path d="M330 -20 500 120v70L280 -20Z" fill="url(#irbeam)"/>
+</svg>

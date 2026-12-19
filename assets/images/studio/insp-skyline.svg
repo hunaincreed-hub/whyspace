@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" aria-hidden="true">
+  <defs>
+    <linearGradient id="issky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a0d2b"/>
+      <stop offset="0.55" stop-color="#2a1e5e"/>
+      <stop offset="0.82" stop-color="#7a3f8f"/>
+      <stop offset="1" stop-color="#d8707f"/>
+    </linearGradient>
+    <linearGradient id="iswater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241a4a"/>
+      <stop offset="1" stop-color="#0a081a"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#issky)"/>
+  <g fill="#ffffff">
+    <circle cx="50" cy="36" r="1.2" opacity=".8"/><circle cx="180" cy="24" r="1" opacity=".7"/>
+    <circle cx="330" cy="44" r="1.3" opacity=".8"/><circle cx="440" cy="30" r="1" opacity=".65"/>
+  </g>
+  <ellipse cx="380" cy="210" rx="150" ry="60" fill="#d8707f" opacity="0.18"/>
+  <!-- far towers -->
+  <g fill="#1a1440">
+    <rect x="20" y="130" width="34" height="120"/><rect x="70" y="104" width="26" height="146"/>
+    <rect x="150" y="120" width="30" height="130"/><rect x="252" y="96" width="24" height="154"/>
+    <rect x="330" y="126" width="36" height="124"/><rect x="430" y="112" width="30" height="138"/>
+  </g>
+  <!-- near towers -->
+  <g fill="#120e31">
+    <rect x="0" y="168" width="52" height="82"/><rect x="104" y="140" width="44" height="110"/>
+    <rect x="196" y="150" width="50" height="100"/><rect x="288" y="132" width="42" height="118"/>
+    <rect x="376" y="158" width="54" height="92"/>
+  </g>
+  <!-- lit windows -->
+  <g fill="#9fd4ff" opacity="0.85">
+    <rect x="28" y="142" width="5" height="7"/><rect x="40" y="142" width="5" height="7"/>
+    <rect x="28" y="158" width="5" height="7"/><rect x="112" y="152" width="5" height="7"/>
+    <rect x="124" y="152" width="5" height="7"/><rect x="112" y="168" width="5" height="7"/>
+    <rect x="206" y="162" width="5" height="7"/><rect x="220" y="162" width="5" height="7"/>
+    <rect x="206" y="178" width="5" height="7"/><rect x="298" y="144" width="5" height="7"/>
+    <rect x="310" y="144" width="5" height="7"/><rect x="298" y="160" width="5" height="7"/>
+    <rect x="386" y="170" width="5" height="7"/><rect x="400" y="170" width="5" height="7"/>
+  </g>
+  <g fill="#ff9ad5" opacity="0.9">
+    <rect x="78" y="116" width="5" height="7"/><rect x="78" y="132" width="5" height="7"/>
+    <rect x="160" y="132" width="5" height="7"/><rect x="260" y="108" width="5" height="7"/>
+    <rect x="340" y="138" width="5" height="7"/><rect x="438" y="124" width="5" height="7"/>
+  </g>
+  <!-- neon spires -->
+  <rect x="118" y="118" width="3" height="24" fill="#66e0ff"/>
+  <rect x="304" y="104" width="3" height="30" fill="#ff7ae0"/>
+  <rect x="212" y="126" width="3" height="26" fill="#8b6cff"/>
+  <!-- water -->
+  <rect x="0" y="250" width="480" height="50" fill="url(#iswater)"/>
+  <g stroke-linecap="round" stroke-width="2">
+    <path d="M40 262h60M170 268h70M320 264h80M60 280h50M240 284h60M390 278h60" stroke="#9f7ae0" stroke-opacity="0.35"/>
+    <path d="M118 252v30M304 252v34M212 252v28" stroke="#66e0ff" stroke-opacity="0.4"/>
+  </g>
+</svg>

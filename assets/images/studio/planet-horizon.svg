@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" width="1600" height="760" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="pbody" x1="0" y1="255" x2="0" y2="760" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b4f86"/>
+      <stop offset="0.14" stop-color="#123a63"/>
+      <stop offset="0.38" stop-color="#08203e"/>
+      <stop offset="0.72" stop-color="#04101f"/>
+      <stop offset="1" stop-color="#040509"/>
+    </linearGradient>
+    <linearGradient id="pscat" x1="0" y1="255" x2="0" y2="545" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cfe9ff" stop-opacity="0.78"/>
+      <stop offset="0.2" stop-color="#79b7f4" stop-opacity="0.34"/>
+      <stop offset="0.58" stop-color="#2c6bb0" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#0a2138" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="psides" x1="0" y1="0" x2="1600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#040509" stop-opacity="0.72"/>
+      <stop offset="0.24" stop-color="#040509" stop-opacity="0.12"/>
+      <stop offset="0.5" stop-color="#040509" stop-opacity="0"/>
+      <stop offset="0.76" stop-color="#040509" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#040509" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="pbloom" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f0f7ff" stop-opacity="0.9"/>
+      <stop offset="0.42" stop-color="#9ccaff" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#8ec1ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pviolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#9b7bff" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#9b7bff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="pb1" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="pb2" x="-30%" y="-250%" width="160%" height="600%"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="pb3" x="-30%" y="-350%" width="160%" height="800%"><feGaussianBlur stdDeviation="70"/></filter>
+    <clipPath id="pglobe"><circle cx="800" cy="3260" r="3000"/></clipPath>
+  </defs>
+
+  <!-- planet body + surface -->
+  <g clip-path="url(#pglobe)">
+    <circle cx="800" cy="3260" r="3000" fill="url(#pbody)"/>
+    <rect x="0" y="250" width="1600" height="330" fill="url(#pscat)"/>
+    <path d="M60 372c90-40 190-34 276-10s176 22 262-8 176-30 262 4 172 34 268 8 176-30 286 6" stroke="#2f77ad" stroke-opacity="0.4" stroke-width="30" stroke-linecap="round" filter="url(#pb1)"/>
+    <path d="M120 430c120-30 236-20 340 4s208 20 316-10 214-26 318 8 194 30 306 2" stroke="#255f92" stroke-opacity="0.32" stroke-width="38" stroke-linecap="round" filter="url(#pb1)"/>
+    <path d="M240 330c80-18 168-12 246 6s160 16 240-8 160-22 244 6" stroke="#e8f3ff" stroke-opacity="0.22" stroke-width="16" stroke-linecap="round" filter="url(#pb1)"/>
+    <path d="M700 300c70-12 146-8 214 6s138 12 208-6" stroke="#ffffff" stroke-opacity="0.16" stroke-width="12" stroke-linecap="round" filter="url(#pb1)"/>
+    <rect x="0" y="250" width="1600" height="510" fill="url(#psides)"/>
+    <rect x="0" y="560" width="1600" height="200" fill="#040509" fill-opacity="0.55"/>
+  </g>
+
+  <!-- horizon blooms: cool white-blue at the crest, violet near centre -->
+  <ellipse cx="800" cy="258" rx="470" ry="76" fill="url(#pbloom)"/>
+  <ellipse cx="800" cy="268" rx="360" ry="120" fill="url(#pviolet)"/>
+
+  <!-- atmospheric rim -->
+  <circle cx="800" cy="3260" r="3000" stroke="#3f7fd6" stroke-opacity="0.30" stroke-width="150" filter="url(#pb3)"/>
+  <circle cx="800" cy="3260" r="3000" stroke="#79b6ff" stroke-opacity="0.42" stroke-width="54" filter="url(#pb2)"/>
+  <circle cx="800" cy="3260" r="3000" stroke="#aed7ff" stroke-opacity="0.68" stroke-width="16" filter="url(#pb1)"/>
+  <circle cx="800" cy="3260" r="3000" stroke="#eaf6ff" stroke-opacity="0.95" stroke-width="3.5"/>
+</svg>

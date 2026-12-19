@@ -49,3 +49,52 @@ test('explicit search passes the preference and retains returned sources with th
   assert.deepEqual(result.sources, [source]);
   assert.deepEqual(controller.history.at(-1).sources, [source]);
 });
+
+test('streaming responses surface incremental text without duplicating the assistant message', async (t) => {
+  installStorage(t);
+  const controller = new ChatController({ modelProvider: {
+    model: 'test-model',
+    generateResponse: async (_messages, options) => {
+      const onChunk = options.onChunk;
+      onChunk?.('Hello ', 'Hello ');
+      onChunk?.('world', 'Hello world');
+      return { ok: true, text: 'Hello world', model: 'test-model', streaming: true, sources: [] };
+    }
+  } });
+
+  const chunks = [];
+  const result = await controller.sendMessage('Say hi.', {
+    onChunk: (value) => chunks.push(value)
+  });
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(chunks, ['Hello ', 'world']);
+  assert.equal(controller.history.at(-1).role, 'assistant');
+  assert.equal(controller.history.at(-1).content, 'Hello world');
+});
+
+test('stopping preserves partial text and isolates a newer request from stale chunks', async (t) => {
+  installStorage(t);
+  const pending = [];
+  const controller = new ChatController({ modelProvider: {
+    model: 'test-model',
+    generateResponse: (_messages, options) => new Promise((resolve) => pending.push({ options, resolve }))
+  } });
+
+  const firstResponse = controller.sendMessage('first prompt', { onChunk: () => {} });
+  pending[0].options.onChunk?.('kept', 'kept');
+  assert.equal(controller.stopGenerating(), true);
+  assert.equal(controller.requests.size, 0);
+  assert.equal(controller.history.at(-1).content, 'kept');
+  assert.equal(controller.history.at(-1).streaming, false);
+
+  const nextResponse = controller.sendMessage('next prompt');
+  pending[0].options.onChunk?.(' stale', 'kept stale');
+  pending[0].resolve({ ok: false, cancelled: true, partialText: 'kept' });
+  assert.equal((await firstResponse).cancelled, true);
+  assert.equal(controller.history.some((message) => message.content === 'kept stale'), false);
+
+  pending[1].resolve({ ok: true, text: 'new answer', model: 'test-model' });
+  assert.equal((await nextResponse).text, 'new answer');
+  assert.equal(controller.history.at(-1).content, 'new answer');
+});

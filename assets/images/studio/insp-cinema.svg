@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" aria-hidden="true">
+  <defs>
+    <linearGradient id="icbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b1140"/>
+      <stop offset="0.44" stop-color="#7c3a68"/>
+      <stop offset="0.68" stop-color="#e07a45"/>
+      <stop offset="0.84" stop-color="#ffbc66"/>
+      <stop offset="1" stop-color="#4a2b52"/>
+    </linearGradient>
+    <radialGradient id="icsun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff4d6"/>
+      <stop offset="0.4" stop-color="#ffd58a" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffd58a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="icground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241638"/>
+      <stop offset="1" stop-color="#0c0817"/>
+    </linearGradient>
+  </defs>
+  <!-- letterbox bars signal a video scene -->
+  <rect width="480" height="300" fill="url(#icbg)"/>
+  <ellipse cx="300" cy="196" rx="150" ry="80" fill="url(#icsun)"/>
+  <circle cx="300" cy="196" r="30" fill="#fff3d2"/>
+  <!-- layered ridges -->
+  <path d="M0 190 80 156 160 188 250 150 330 190 410 164 480 194 480 240 0 240Z" fill="#43285c" opacity="0.9"/>
+  <path d="M0 218 90 190 190 220 300 188 390 222 480 204 480 260 0 260Z" fill="#2a1a41"/>
+  <!-- cliff + lone figure -->
+  <path d="M330 260c-4-26 6-44 26-52 18-8 40-6 54 6l70 46v40H320Z" fill="url(#icground)"/>
+  <g fill="#0a0713">
+    <circle cx="384" cy="176" r="7"/>
+    <path d="M377 184c-5 4-7 10-7 18h28c0-10-3-16-8-20-3-2-9-2-13 2Z"/>
+    <path d="M373 202h22l3 14-6 20h-6l2-18-6 18h-6l2-20Z"/>
+  </g>
+  <!-- foreground plain -->
+  <path d="M0 260 120 248 260 262 400 250 480 258 480 300 0 300Z" fill="#0e0a1a"/>
+  <g stroke="#ffd9a0" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round">
+    <path d="M60 274h70M180 282h60M330 276h70"/>
+  </g>
+  <!-- cinematic letterbox -->
+  <rect x="0" y="0" width="480" height="26" fill="#05060c"/>
+  <rect x="0" y="274" width="480" height="26" fill="#05060c"/>
+  <!-- film grain accent -->
+  <g fill="#ffffff">
+    <circle cx="80" cy="60" r="1" opacity=".5"/><circle cx="170" cy="44" r="0.9" opacity=".45"/>
+    <circle cx="420" cy="70" r="1.1" opacity=".5"/>
+  </g>
+</svg>

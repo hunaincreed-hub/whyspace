@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 248" width="350" height="248" aria-hidden="true">
+  <defs>
+    <linearGradient id="cvsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241141"/>
+      <stop offset="0.4" stop-color="#8a3b64"/>
+      <stop offset="0.66" stop-color="#e0703f"/>
+      <stop offset="0.84" stop-color="#ffb15e"/>
+      <stop offset="1" stop-color="#ffe2a0"/>
+    </linearGradient>
+    <radialGradient id="cvsun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff8e2" stop-opacity="1"/>
+      <stop offset="0.35" stop-color="#ffd98d" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#ffd98d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cvsea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1b46"/>
+      <stop offset="1" stop-color="#0e0a1a"/>
+    </linearGradient>
+    <linearGradient id="cvglint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffcf87" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#ffcf87" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="350" height="248" fill="url(#cvsky)"/>
+  <ellipse cx="175" cy="176" rx="120" ry="86" fill="url(#cvsun)"/>
+  <circle cx="175" cy="176" r="34" fill="#fff2cf"/>
+  <!-- distant hills -->
+  <path d="M0 178 60 160 120 176 190 158 260 178 350 164 350 200 0 200Z" fill="#3a2148" opacity="0.9"/>
+  <!-- sea -->
+  <rect x="0" y="196" width="350" height="52" fill="url(#cvsea)"/>
+  <rect x="150" y="196" width="50" height="52" fill="url(#cvglint)"/>
+  <path d="M40 210h60M240 214h70M60 226h44M250 232h60M30 240h70" stroke="#a97fb5" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+  <!-- rock + seated silhouette -->
+  <path d="M214 206c10-16 34-22 52-14 14 6 22 16 40 14 12-1 22 4 28 12v14H206c2-8 4-18 8-26Z" fill="#0b0716"/>
+  <g fill="#0b0716">
+    <circle cx="258" cy="160" r="9"/>
+    <path d="M250 170c-6 4-9 12-9 22h34c0-12-4-20-11-24-4-2-9-1-14 2Z"/>
+    <path d="M244 192h30l4 8h-38Z"/>
+  </g>
+  <!-- birds -->
+  <path d="M92 70c4-4 8-4 12 0M104 70c4-4 8-4 12 0" stroke="#1c1030" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round" fill="none"/>
+</svg>

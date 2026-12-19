@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" aria-hidden="true">
+  <defs>
+    <linearGradient id="iwbg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f5a2a"/>
+      <stop offset="0.55" stop-color="#4c7d35"/>
+      <stop offset="1" stop-color="#1d3317"/>
+    </linearGradient>
+    <radialGradient id="iwbokeh" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d9f2a8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d9f2a8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="480" height="300" fill="url(#iwbg)"/>
+  <g>
+    <circle cx="70" cy="60" r="34" fill="url(#iwbokeh)"/>
+    <circle cx="180" cy="38" r="26" fill="url(#iwbokeh)"/>
+    <circle cx="300" cy="66" r="40" fill="url(#iwbokeh)"/>
+    <circle cx="420" cy="40" r="30" fill="url(#iwbokeh)"/>
+    <circle cx="130" cy="120" r="22" fill="url(#iwbokeh)"/>
+    <circle cx="390" cy="130" r="28" fill="url(#iwbokeh)"/>
+  </g>
+  <!-- grass -->
+  <g stroke="#24421c" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.9">
+    <path d="M20 300c6-40 2-64-8-92"/><path d="M60 300c-2-44 6-66 18-96"/>
+    <path d="M430 300c-6-42 0-66 10-94"/><path d="M466 300c2-40-4-64-14-90"/>
+    <path d="M108 300c-4-34 0-54 8-78"/><path d="M374 300c4-32 0-54-8-76"/>
+  </g>
+  <!-- sitting kitten silhouette -->
+  <g fill="#0d130b">
+    <path d="M240 118c-8-24 4-44 24-46l-6-24 20 16 18-16-4 26c16 8 24 26 22 46l-4 44c-2 22-16 38-40 38s-40-16-42-38l-6-42c-2-16 4-28 18-34Z"/>
+    <path d="M212 244c-14 8-22 24-20 42l-30 14h140l-28-16c4-18-4-34-18-40Z"/>
+  </g>
+  <!-- face glints -->
+  <ellipse cx="240" cy="150" rx="9" ry="11" fill="#c9e88f"/>
+  <ellipse cx="284" cy="150" rx="9" ry="11" fill="#c9e88f"/>
+  <circle cx="240" cy="152" r="4.5" fill="#101a0d"/>
+  <circle cx="284" cy="152" r="4.5" fill="#101a0d"/>
+  <circle cx="242" cy="148" r="1.6" fill="#ffffff"/>
+  <circle cx="286" cy="148" r="1.6" fill="#ffffff"/>
+  <path d="M256 172l6 5 6-5Z" fill="#101a0d"/>
+  <!-- foreground blades -->
+  <g stroke="#152711" stroke-width="6" stroke-linecap="round" fill="none">
+    <path d="M0 300c10-36 8-60 0-88"/><path d="M480 300c-10-34-8-58 0-84"/>
+  </g>
+</svg>

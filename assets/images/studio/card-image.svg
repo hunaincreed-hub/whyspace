@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 248" width="350" height="248" aria-hidden="true">
+  <defs>
+    <linearGradient id="cisky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2c1b52"/>
+      <stop offset="0.42" stop-color="#7a3a6e"/>
+      <stop offset="0.68" stop-color="#d96a4f"/>
+      <stop offset="0.86" stop-color="#f6a75c"/>
+      <stop offset="1" stop-color="#ffd98f"/>
+    </linearGradient>
+    <radialGradient id="cisun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3d0" stop-opacity="0.95"/>
+      <stop offset="0.4" stop-color="#ffcf87" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffcf87" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cifront" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#241737"/>
+      <stop offset="1" stop-color="#0d0a18"/>
+    </linearGradient>
+    <linearGradient id="cilake" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2a55"/>
+      <stop offset="1" stop-color="#120e20"/>
+    </linearGradient>
+  </defs>
+  <rect width="350" height="248" fill="url(#cisky)"/>
+  <ellipse cx="188" cy="168" rx="130" ry="70" fill="url(#cisun)"/>
+  <!-- far range -->
+  <path d="M0 148 44 112 84 140 132 96 176 138 214 108 258 142 302 116 350 150 350 176 0 176Z" fill="#51356a" opacity="0.85"/>
+  <!-- mid peaks with snow -->
+  <path d="M0 170 58 118 96 152 150 92 204 156 244 124 300 166 350 140 350 190 0 190Z" fill="#33234f"/>
+  <path d="M150 92 134 108 146 106 156 116 166 104 176 114 190 116Z" fill="#ffe9d2" opacity="0.9"/>
+  <path d="M58 118 46 132 56 130 64 138 74 130 84 138Z" fill="#ffd9c2" opacity="0.75"/>
+  <!-- front ridge -->
+  <path d="M0 196 70 160 130 190 196 158 258 194 320 170 350 186 350 248 0 248Z" fill="url(#cifront)"/>
+  <!-- lake -->
+  <rect x="0" y="214" width="350" height="34" fill="url(#cilake)"/>
+  <path d="M150 216h44l-10 6h-30Z" fill="#ffca85" opacity="0.5"/>
+  <path d="M60 228h80M190 234h70M40 240h56" stroke="#8f7bb8" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+</svg>
